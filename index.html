@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>மனித உடல் உறுப்புகள் – 3D கற்றல்</title>
+<style>
+:root{--bg:#071522;--panel:#10283a;--line:#28506a;--cyan:#65e4ff;--txt:#eaf7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Arial,"Noto Sans Tamil",sans-serif}
+header{text-align:center;padding:18px 12px;background:#0c2234;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(20px,3vw,30px);color:var(--cyan);margin:4px}
+header p{margin:7px 0 0;color:#bdd4e4}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:690px}
+.viewer{height:690px;position:relative;background:radial-gradient(ellipse at center,#173b54,#071522 72%);min-width:0}
+#view{width:100%;height:100%;display:block;touch-action:none}
+.hint{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;color:#c5dbe8;font-size:13px;pointer-events:none}
+.tag{position:absolute;top:12px;left:12px;background:#061521d9;padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px}
+.panel{padding:18px;background:var(--panel);border-left:1px solid var(--line)}
+h2{font-size:20px;color:var(--cyan);margin:0 0 12px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{border:1px solid #39799c;background:#174b70;color:white;padding:11px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+button:hover,button.active{background:#087eaa;border-color:#75e4ff}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.actions button{background:#344b60}
+.info{background:#091c2c;border:1px solid var(--line);padding:13px;border-radius:9px;margin-top:14px}
+.info h3{color:#ffd36a;margin:0 0 8px}.info p{line-height:1.75;color:#d8e8f3;margin:6px 0}
+.note{font-size:12px;color:#a9c5d7;line-height:1.6}
+footer{text-align:center;padding:16px;color:#a9c4d8;background:#0c2234}
+@media(max-width:850px){.app{grid-template-columns:1fr}.viewer{height:540px}.panel{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:420px){.viewer{height:450px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header><h1>மனித உடல் உறுப்புகள் – 3D கற்றல்</h1><p>உறுப்புகளைத் தேர்ந்தெடுத்து முப்பரிமாணத்தில் ஆராய்ந்து கற்போம்</p></header>
+<main class="app">
+<section class="viewer">
+ <div class="tag">முப்பரிமாணக் காட்சி</div>
+ <canvas id="view"></canvas>
+ <div class="hint">சுழற்ற: இழுக்கவும் · பெரிதாக்க: சுருள் சக்கரம் / விரல் சைகை · உறுப்பைத் தேர்ந்தெடுக்க: வலப்புறப் பட்டனை அழுத்தவும்</div>
+</section>
+<aside class="panel">
+ <h2>உறுப்புகளைத் தேர்ந்தெடுக்கவும்</h2>
+ <div class="buttons" id="organButtons"></div>
+ <div class="actions"><button id="showAll">அனைத்தையும் காட்டு</button><button id="reset">தொடக்க நிலை</button></div>
+ <div class="info"><h3 id="organName">மனித உடல் உறுப்புகள்</h3><p id="description">ஓர் உறுப்பைத் தேர்ந்தெடுத்து அதன் அமைப்பையும் செயல்பாட்டையும் அறிந்துகொள்ளுங்கள்.</p><p><b>முக்கிய செயல்பாடு:</b> <span id="function">ஒவ்வொரு உறுப்பும் உடலின் இயல்பான செயல்பாட்டிற்கு உதவுகிறது.</span></p></div>
+ <div class="info"><h3>கற்றல் வழிமுறைகள்</h3><p>1. ஓர் உறுப்பைத் தேர்ந்தெடுக்கவும்.</p><p>2. மாதிரியைச் சுழற்றிப் பார்க்கவும்.</p><p>3. அதன் அமைப்பைக் கவனிக்கவும்.</p><p>4. அதன் செயல்பாட்டைப் படிக்கவும்.</p></div>
+ <div class="info"><h3>உங்கள் உண்மையான 3D மாதிரிகளைச் சேர்க்க</h3><p class="note">ஒவ்வொரு உறுப்பிற்குமான உரிமம் பெற்ற GLB கோப்பை <b>models</b> கோப்புறையில் வைக்கவும். கீழே உள்ள <b>MODEL_FILES</b> பட்டியலில் கோப்புப் பெயரைச் சேர்க்கவும். மாதிரி இல்லாதபோது கற்றல் காட்சிக்கான எளிய முன்னோட்ட வடிவம் காட்டப்படும்.</p></div>
+</aside>
+</main>
+<footer>மனித உடல் உறுப்புகள் · தமிழ் அறிவியல் கற்றல்</footer>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const info={
+ heart:{name:'இதயம்',desc:'இதயம் மார்புக் கூட்டின் நடுப்பகுதியில் சற்றே இடப்புறமாக அமைந்துள்ள தசை உறுப்பு. இதில் நான்கு அறைகள் உள்ளன.',fn:'இரத்தத்தை நுரையீரல்களுக்கும் உடலின் மற்ற பகுதிகளுக்கும் செலுத்துகிறது.',color:0xc52e49,pos:[0,1.2,0]},
+ lungs:{name:'நுரையீரல்கள்',desc:'வலது மற்றும் இடது என இரண்டு நுரையீரல்கள் மார்புக் கூட்டில் அமைந்துள்ளன.',fn:'ஆக்சிஜனை இரத்தத்தில் சேர்த்து கார்பன் டைஆக்சைடை வெளியேற்ற உதவுகின்றன.',color:0xe58aa5,pos:[0,2.2,0]},
+ liver:{name:'கல்லீரல்',desc:'கல்லீரல் வயிற்றின் மேற்பகுதியில், உடலின் வலது பக்கத்தில் அமைந்துள்ளது.',fn:'ஊட்டச்சத்துகளைச் செயலாக்கி பித்தநீரை உற்பத்தி செய்கிறது.',color:0x85422f,pos:[-1.3,-0.3,0]},
+ brain:{name:'மூளை',desc:'மூளை மண்டையோட்டிற்குள் பாதுகாப்பாக அமைந்துள்ளது.',fn:'சிந்தனை, நினைவு, உணர்வு மற்றும் உடல் இயக்கங்களை ஒருங்கிணைக்கிறது.',color:0xd99b9e,pos:[0,3.7,0]},
+ kidneys:{name:'சிறுநீரகங்கள்',desc:'இரண்டு சிறுநீரகங்களும் முதுகெலும்பின் இருபுறங்களிலும் அமைந்துள்ளன.',fn:'இரத்தத்தை வடிகட்டி கழிவுகளையும் கூடுதல் நீரையும் சிறுநீராக வெளியேற்ற உதவுகின்றன.',color:0x9c435b,pos:[0,-1.4,0]},
+ stomach:{name:'இரைப்பை',desc:'இரைப்பை வயிற்றின் மேற்பகுதியில் உள்ள தசையாலான பை போன்ற உறுப்பு.',fn:'உணவைச் சேமித்து செரிமானச் சாறுகளுடன் கலந்து செரிமானத்திற்கு உதவுகிறது.',color:0xe5a24e,pos:[1.2,-0.3,0]},
+ intestines:{name:'குடல்கள்',desc:'சிறுகுடலும் பெருங்குடலும் செரிமான மண்டலத்தின் முக்கிய பகுதிகள்.',fn:'ஊட்டச்சத்துகளையும் நீரையும் உறிஞ்சி, மீதமுள்ள கழிவுகளை வெளியேற்ற உதவுகின்றன.',color:0xd88945,pos:[0,-2.6,0]},
+ pancreas:{name:'கணையம்',desc:'கணையம் இரைப்பைக்குப் பின்னால் அமைந்துள்ள சுரப்பி உறுப்பு.',fn:'செரிமான நொதிகளையும் இரத்தச் சர்க்கரையை ஒழுங்குபடுத்தும் ஹார்மோன்களையும் உற்பத்தி செய்கிறது.',color:0xe7bd78,pos:[1.3,-1.8,0]}
+};
+// Add your own licensed GLB model filenames here, e.g. heart:'models/heart.glb'
+const MODEL_FILES={heart:'',lungs:'',liver:'',brain:'',kidneys:'',stomach:'',intestines:'',pancreas:''};
+
+const canvas=document.querySelector('#view');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x071522);
+const camera=new THREE.PerspectiveCamera(42,1,.1,100); camera.position.set(0,.5,11);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.outputColorSpace=THREE.SRGBColorSpace;
+scene.add(new THREE.HemisphereLight(0xffffff,0x26394a,2));
+const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(5,8,10);scene.add(key);
+const fill=new THREE.PointLight(0x48bfff,20);fill.position.set(-5,2,5);scene.add(fill);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,.5,0);
+const root=new THREE.Group();scene.add(root);
+const groups={}; const loader=new GLTFLoader();
+function fallback(id){
+ const g=new THREE.Group(), c=info[id].color;
+ const mat=new THREE.MeshStandardMaterial({color:c,roughness:.5,metalness:.02});
+ const add=(x,y,z,sx,sy,sz)=>{let m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);g.add(m)};
+ if(id==='heart'){add(-.22,.1,0,.34,.48,.3);add(.22,.1,0,.34,.48,.3);add(0,-.28,0,.32,.38,.3)}
+ else if(id==='lungs'){add(-.58,0,0,.48,.85,.34);add(.58,0,0,.48,.85,.34);let t=new THREE.Mesh(new THREE.CylinderGeometry(.1,.13,.8,20),new THREE.MeshStandardMaterial({color:0xd8c3a4}));t.position.y=.7;g.add(t)}
+ else if(id==='brain'){add(-.28,0,0,.52,.48,.43);add(.28,0,0,.52,.48,.43);for(let i=0;i<10;i++){let a=i*Math.PI/5;add(Math.cos(a)*.34,Math.sin(a)*.28,.32,.13,.1,.08)}}
+ else if(id==='kidneys'){add(-.5,0,0,.3,.55,.27);add(.5,0,0,.3,.55,.27)}
+ else if(id==='intestines'){let tor=new THREE.Mesh(new THREE.TorusGeometry(.65,.14,16,64),mat);g.add(tor);for(let i=0;i<5;i++){let t=new THREE.Mesh(new THREE.TorusGeometry(.25,.07,12,40),mat);t.position.set((i%2)*.25-.12,Math.floor(i/2)*.18-.15,.1);g.add(t)}}
+ else if(id==='pancreas')add(0,0,0,.8,.18,.23);
+ else if(id==='liver'){add(0,0,0,.9,.48,.4);add(-.42,-.08,.03,.42,.32,.34)}
+ else {add(0,0,0,.43,.62,.34);add(.18,.32,0,.24,.28,.28)}
+ return g;
+}
+const keys=Object.keys(info);
+for(const id of keys){
+ const holder=new THREE.Group();holder.position.set(...info[id].pos);holder.visible=false;root.add(holder);groups[id]=holder;
+ if(MODEL_FILES[id]){
+   loader.load(MODEL_FILES[id],g=>{holder.clear();holder.add(g.scene);fitModel(g.scene);},undefined,()=>holder.add(fallback(id)));
+ }else holder.add(fallback(id));
+}
+function fitModel(obj){const box=new THREE.Box3().setFromObject(obj),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());obj.position.sub(center);const max=Math.max(size.x,size.y,size.z)||1;obj.scale.setScalar(1.8/max)}
+let selected='';
+const buttons=document.querySelector('#organButtons');
+keys.forEach(id=>{let b=document.createElement('button');b.textContent=info[id].name;b.onclick=()=>select(id);buttons.appendChild(b);info[id].button=b});
+function select(id){selected=id;keys.forEach(k=>{groups[k].visible=k===id;info[k].button.classList.toggle('active',k===id)});document.querySelector('#organName').textContent=info[id].name;document.querySelector('#description').textContent=info[id].desc;document.querySelector('#function').textContent=info[id].fn;controls.target.set(...info[id].pos);camera.position.set(info[id].pos[0],info[id].pos[1]+.35,6);controls.update()}
+function all(){selected='';keys.forEach(k=>{groups[k].visible=true;info[k].button.classList.remove('active')});document.querySelector('#organName').textContent='மனித உடல் உறுப்புகள்';document.querySelector('#description').textContent='அனைத்து உறுப்புகளும் காட்சியில் உள்ளன. ஓர் உறுப்பைத் தேர்ந்தெடுத்து அதன் விவரங்களை அறியுங்கள்.';document.querySelector('#function').textContent='ஒவ்வொரு உறுப்பும் உடலின் இயல்பான செயல்பாட்டிற்கு உதவுகிறது.';controls.target.set(0,.5,0)}
+document.querySelector('#showAll').onclick=all;
+document.querySelector('#reset').onclick=()=>{camera.position.set(0,.5,11);controls.target.set(0,.5,0);controls.update()};
+all();
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(canvas);resize();
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script>
+</body>
+</html>
